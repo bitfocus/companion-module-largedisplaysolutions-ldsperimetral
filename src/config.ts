@@ -1,4 +1,4 @@
-import type { CompanionConfigField } from '@companion-module/base'
+import { Regex, type SomeCompanionConfigField } from '@companion-module/base'
 
 export interface ModuleConfig {
   host: string
@@ -7,7 +7,7 @@ export interface ModuleConfig {
   fastTimeUpdate: boolean
 }
 
-export function getConfigFields(): CompanionConfigField[] {
+export function getConfigFields(): SomeCompanionConfigField[] {
   return [
     {
       type: 'textinput',
@@ -15,6 +15,7 @@ export function getConfigFields(): CompanionConfigField[] {
       label: 'IP Address of LDSperimetral PC',
       width: 8,
       default: '127.0.0.1',
+      regex: Regex.HOSTNAME,
     },
     {
       type: 'number',
